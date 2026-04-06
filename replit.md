@@ -16,6 +16,21 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### inclusive-analytics (Mobile App)
+- **Type**: Expo (React Native)
+- **Path**: `artifacts/inclusive-analytics/`
+- **Description**: Mobile app for teachers and parents to monitor student development in inclusive education.
+- **Key Features**:
+  - IAEI (Inclusive Activity Efficiency Index) calculation with 5 weighted metrics
+  - Dashboard with IAEI score card and metric bars
+  - Student profiles with IEP sections and line charts
+  - Analytics screen with multi-metric trend analysis
+  - Rule-based pedagogical recommendations
+  - Parent cabinet with home recommendations
+  - Login screen with mock auth
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
