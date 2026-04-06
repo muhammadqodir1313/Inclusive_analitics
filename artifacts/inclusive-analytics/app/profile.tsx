@@ -21,10 +21,10 @@ export default function ProfileScreen() {
   const { user, students, logout } = useApp();
 
   const handleLogout = () => {
-    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
-      { text: "Cancel", style: "cancel" },
+    Alert.alert("Chiqish", "Haqiqatan ham chiqmoqchimisiz?", [
+      { text: "Bekor qilish", style: "cancel" },
       {
-        text: "Sign Out",
+        text: "Chiqish",
         style: "destructive",
         onPress: () => {
           logout();
@@ -50,7 +50,7 @@ export default function ProfileScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.pageTitle, { color: colors.foreground }]}>My Profile</Text>
+        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Mening Profilim</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -63,7 +63,7 @@ export default function ProfileScreen() {
         <View style={styles.avatarRing}>
           <Ionicons name="person" size={34} color={colors.primary} />
         </View>
-        <Text style={styles.userName}>{user?.name ?? "User"}</Text>
+        <Text style={styles.userName}>{user?.name ?? "Foydalanuvchi"}</Text>
         <Text style={styles.userEmail}>{user?.email}</Text>
         <View style={styles.roleBadge}>
           <Ionicons
@@ -72,14 +72,14 @@ export default function ProfileScreen() {
             color="rgba(255,255,255,0.9)"
           />
           <Text style={styles.roleText}>
-            {user?.role === "teacher" ? "Teacher" : "Parent"}
+            {user?.role === "teacher" ? "O'qituvchi" : "Ota-ona"}
           </Text>
         </View>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Linked Students
+          Bog'liq o'quvchilar
         </Text>
         {students.map((s) => (
           <View
@@ -97,7 +97,7 @@ export default function ProfileScreen() {
             <View style={{ flex: 1 }}>
               <Text style={[styles.studentName, { color: colors.foreground }]}>{s.name}</Text>
               <Text style={[styles.studentSub, { color: colors.mutedForeground }]}>
-                {s.grade} · Age {s.age}
+                {s.grade} · {s.age} yosh
               </Text>
             </View>
           </View>
@@ -105,12 +105,12 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Quick Links</Text>
+        <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Tezkor havolalar</Text>
         {[
-          { icon: "home-outline" as const, label: "Dashboard", route: "/(tabs)" },
-          { icon: "analytics-outline" as const, label: "Analytics", route: "/analytics" },
-          { icon: "bulb-outline" as const, label: "Recommendations", route: "/recommendations" },
-          { icon: "people-outline" as const, label: "Parent Cabinet", route: "/parentCabinet" },
+          { icon: "home-outline" as const, label: "Bosh sahifa", route: "/(tabs)" },
+          { icon: "analytics-outline" as const, label: "Tahlil", route: "/analytics" },
+          { icon: "bulb-outline" as const, label: "Tavsiyalar", route: "/recommendations" },
+          { icon: "people-outline" as const, label: "Ota-ona kabineti", route: "/parentCabinet" },
         ].map((item) => (
           <TouchableOpacity
             key={item.label}
@@ -139,7 +139,7 @@ export default function ProfileScreen() {
         activeOpacity={0.75}
       >
         <Ionicons name="log-out-outline" size={18} color={colors.destructive} />
-        <Text style={[styles.logoutText, { color: colors.destructive }]}>Sign Out</Text>
+        <Text style={[styles.logoutText, { color: colors.destructive }]}>Chiqish</Text>
       </TouchableOpacity>
     </ScrollView>
   );

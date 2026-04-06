@@ -10,7 +10,7 @@ export interface IAEIWeights {
 
 export interface IAEIResult {
   value: number;
-  level: "Low" | "Medium" | "High";
+  level: "Past" | "O'rta" | "Yuqori";
   color: string;
   summary: string;
 }
@@ -40,25 +40,25 @@ export function calculateIAEI(
 
   const rounded = Math.round(value * 1000) / 1000;
 
-  let level: "Low" | "Medium" | "High";
+  let level: "Past" | "O'rta" | "Yuqori";
   let color: string;
   let summary: string;
 
   if (value < 0.4) {
-    level = "Low";
+    level = "Past";
     color = colors.light.levelLow;
     summary =
-      "The student requires additional support and targeted interventions across multiple developmental areas to improve overall engagement and learning outcomes.";
+      "O'quvchi bir nechta rivojlanish sohalarida qo'shimcha qo'llab-quvvatlash va maqsadli aralashuvlarni talab qiladi. Umumiy ishtirok va o'quv natijalarini yaxshilash zarur.";
   } else if (value < 0.7) {
-    level = "Medium";
+    level = "O'rta";
     color = colors.light.levelMedium;
     summary =
-      "The student is progressing adequately in inclusive activities, with specific areas identified for targeted improvement to reach higher engagement levels.";
+      "O'quvchi inklyuziv faoliyatlarda maqbul darajada rivojlanmoqda. Yuqori ishtirok darajasiga erishish uchun aniq sohalar belgilangan va maqsadli yaxshilash talab etiladi.";
   } else {
-    level = "High";
+    level = "Yuqori";
     color = colors.light.levelHigh;
     summary =
-      "The student demonstrates strong inclusive activity engagement across all developmental areas, showing excellent social, academic, and communicative development.";
+      "O'quvchi barcha rivojlanish sohalarida inklyuziv faoliyatga kuchli ishtirok ko'rsatmoqda. Ijtimoiy, akademik va muloqot rivojlanishi ajoyib natijalar bermoqda.";
   }
 
   return { value: rounded, level, color, summary };

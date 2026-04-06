@@ -30,7 +30,7 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert("Missing fields", "Please enter your email and password.");
+      Alert.alert("Xato", "Iltimos, email va parolni kiriting.");
       return;
     }
     try {
@@ -40,7 +40,7 @@ export default function LoginScreen() {
       router.replace("/(tabs)");
     } catch (err: any) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      Alert.alert("Login failed", err.message || "Please try again.");
+      Alert.alert("Kirish xatosi", err.message || "Qaytadan urinib ko'ring.");
     } finally {
       setLoading(false);
     }
@@ -83,10 +83,10 @@ export default function LoginScreen() {
             <Ionicons name="analytics" size={32} color="#fff" />
           </View>
           <Text style={[styles.appTitle, { color: colors.foreground }]}>
-            Inclusive Analytics
+            Inklyuziv Analitika
           </Text>
           <Text style={[styles.tagline, { color: colors.mutedForeground }]}>
-            Student development monitoring
+            O'quvchi rivojlanishini kuzatish tizimi
           </Text>
         </View>
 
@@ -102,7 +102,7 @@ export default function LoginScreen() {
             ]}
           >
             <Text style={[styles.cardTitle, { color: colors.foreground }]}>
-              Sign In
+              Kirish
             </Text>
 
             <View style={styles.fieldWrap}>
@@ -120,7 +120,7 @@ export default function LoginScreen() {
                   style={[styles.input, { color: colors.foreground }]}
                   value={email}
                   onChangeText={setEmail}
-                  placeholder="you@school.edu"
+                  placeholder="siz@maktab.uz"
                   placeholderTextColor={colors.mutedForeground}
                   autoCapitalize="none"
                   keyboardType="email-address"
@@ -130,7 +130,7 @@ export default function LoginScreen() {
 
             <View style={styles.fieldWrap}>
               <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>
-                Password
+                Parol
               </Text>
               <View
                 style={[
@@ -169,7 +169,7 @@ export default function LoginScreen() {
               {loading ? (
                 <ActivityIndicator color="#fff" size="small" />
               ) : (
-                <Text style={styles.loginBtnText}>Sign In</Text>
+                <Text style={styles.loginBtnText}>Kirish</Text>
               )}
             </TouchableOpacity>
           </View>
@@ -188,13 +188,13 @@ export default function LoginScreen() {
           >
             <Ionicons name="play-circle-outline" size={16} color={colors.accent} />
             <Text style={[styles.demoBtnText, { color: colors.accent }]}>
-              Try Demo Account
+              Demo hisob bilan kirish
             </Text>
           </TouchableOpacity>
         </View>
 
         <Text style={[styles.footer, { color: colors.mutedForeground }]}>
-          Inclusive Education Monitoring Platform
+          Inklyuziv ta'lim monitoring platformasi
         </Text>
       </View>
     </KeyboardAvoidingView>
@@ -227,6 +227,7 @@ const styles = StyleSheet.create({
   tagline: {
     fontSize: 14,
     fontFamily: "Inter_400Regular",
+    textAlign: "center",
   },
   form: {
     gap: 14,

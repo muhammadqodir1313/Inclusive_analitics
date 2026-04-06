@@ -54,7 +54,7 @@ export function StudentCard({ student, onPress, isSelected = false }: StudentCar
           {student.name}
         </Text>
         <Text style={[styles.sub, { color: colors.mutedForeground }]}>
-          Age {student.age} · {student.grade}
+          {student.age} yosh · {student.grade}
         </Text>
       </View>
       <View style={styles.right}>

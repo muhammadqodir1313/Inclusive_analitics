@@ -7,7 +7,7 @@ import Animated, {
   withDelay,
 } from "react-native-reanimated";
 import { useColors } from "@/hooks/useColors";
-import { IAEIResult, formatIAEI } from "@/utils/iaeiCalculator";
+import { IAEIResult } from "@/utils/iaeiCalculator";
 import { useEffect } from "react";
 
 interface IAEICardProps {
@@ -32,9 +32,6 @@ export function IAEICard({ result }: IAEICardProps) {
   const percentage = Math.round(result.value * 100);
   const circleSize = 110;
   const strokeWidth = 10;
-  const radius = (circleSize - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const progress = circumference * (1 - result.value);
 
   return (
     <Animated.View
@@ -74,7 +71,7 @@ export function IAEICard({ result }: IAEICardProps) {
         </View>
         <View style={styles.info}>
           <Text style={[styles.iaeiLabel, { color: colors.mutedForeground }]}>
-            IAEI Score
+            IFSI Ball
           </Text>
           <View
             style={[
@@ -84,7 +81,7 @@ export function IAEICard({ result }: IAEICardProps) {
           >
             <View style={[styles.levelDot, { backgroundColor: result.color }]} />
             <Text style={[styles.levelText, { color: result.color }]}>
-              {result.level} Engagement
+              {result.level} daraja
             </Text>
           </View>
           <Text

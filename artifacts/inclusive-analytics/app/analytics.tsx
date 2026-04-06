@@ -12,33 +12,16 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useColors } from "@/hooks/useColors";
 import { useApp } from "@/context/AppContext";
-import { SimpleLineChart } from "@/components/SimpleLineChart";
+import { MultiLineChart } from "@/components/MultiLineChart";
+import { calculateIAEI } from "@/utils/iaeiCalculator";
 
-function getTrend(history: { value: number }[]): "upward" | "stable" | "downward" {
-  if (history.length < 3) return "stable";
-  const recent = history.slice(-3);
-  const first = recent[0].value;
-  const last = recent[recent.length - 1].value;
-  const delta = last - first;
-  if (delta > 0.05) return "upward";
-  if (delta < -0.05) return "downward";
-  return "stable";
-}
-
-function TrendBadge({ trend }: { trend: "upward" | "stable" | "downward" }) {
-  const colors = useColors();
-  const config = {
-    upward: { icon: "trending-up" as const, color: colors.success, label: "Upward Trend" },
-    stable: { icon: "remove" as const, color: colors.warning, label: "Stable" },
-    downward: { icon: "trending-down" as const, color: colors.danger, label: "Needs Attention" },
-  }[trend];
-
-  return (
-    <View style={[styles.trendBadge, { backgroundColor: config.color + "18", borderColor: config.color + "40" }]}>
-      <Ionicons name={config.icon} size={14} color={config.color} />
-      <Text style={[styles.trendText, { color: config.color }]}>{config.label}</Text>
-    </View>
-  );
+function getTrend(values: number[]): "yuqoriga" | "barqaror" | "pastga" {
+  if (values.length < 3) return "barqaror";
+  const recent = values.slice(-3);
+  const delta = recent[recent.length - 1] - recent[0];
+  if (delta > 0.05) return "yuqoriga";
+  if (delta < -0.05) return "pastga";
+  return "barqaror";
 }
 
 export default function AnalyticsScreen() {
@@ -50,32 +33,73 @@ export default function AnalyticsScreen() {
   if (!selectedStudent) {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
-        <Text style={{ color: colors.mutedForeground }}>No student data</Text>
+        <Text style={{ color: colors.mutedForeground }}>Ma'lumot yo'q</Text>
       </View>
     );
   }
 
-  const months = selectedStudent.history.map((h) =>
+  const xLabels = selectedStudent.history.map((h) =>
     new Date(h.date).toLocaleString("default", { month: "short" })
   );
 
-  const academicData = selectedStudent.history.map((h, i) => ({ label: months[i], value: h.academic }));
-  const participationData = selectedStudent.history.map((h, i) => ({ label: months[i], value: h.participation }));
-  const socialData = selectedStudent.history.map((h, i) => ({ label: months[i], value: h.social }));
-  const commData = selectedStudent.history.map((h, i) => ({ label: months[i], value: h.communication }));
-  const independenceData = selectedStudent.history.map((h, i) => ({ label: months[i], value: h.independence }));
-
-  const academicTrend = getTrend(academicData);
-  const participationTrend = getTrend(participationData);
-  const socialTrend = getTrend(socialData);
-
-  const charts = [
-    { title: "Academic Development", data: academicData, color: "#1a6eb5", trend: academicTrend },
-    { title: "Participation Index", data: participationData, color: "#00b4a2", trend: participationTrend },
-    { title: "Social Adaptation", data: socialData, color: "#f4a261", trend: socialTrend },
-    { title: "Communication Activity", data: commData, color: "#9b5de5", trend: getTrend(commData) },
-    { title: "Independence", data: independenceData, color: "#2dc653", trend: getTrend(independenceData) },
+  const series = [
+    {
+      label: "Akademik",
+      color: "#1a6eb5",
+      data: selectedStudent.history.map((h) => h.academic),
+    },
+    {
+      label: "Ishtirok",
+      color: "#00b4a2",
+      data: selectedStudent.history.map((h) => h.participation),
+    },
+    {
+      label: "Ijtimoiy",
+      color: "#f4a261",
+      data: selectedStudent.history.map((h) => h.social),
+    },
+    {
+      label: "Muloqot",
+      color: "#9b5de5",
+      data: selectedStudent.history.map((h) => h.communication),
+    },
+    {
+      label: "Mustaqillik",
+      color: "#2dc653",
+      data: selectedStudent.history.map((h) => h.independence),
+    },
   ];
+
+  const academicTrend = getTrend(series[0].data);
+  const overallTrend = getTrend(
+    selectedStudent.history.map((h) =>
+      calculateIAEI(h.academic, h.participation, h.social, h.communication, h.independence).value
+    )
+  );
+
+  const trendConfig = {
+    yuqoriga: { icon: "trending-up" as const, color: colors.success, label: "O'sish tendensiyasi" },
+    barqaror: { icon: "remove" as const, color: colors.warning, label: "Barqaror" },
+    pastga: { icon: "trending-down" as const, color: colors.danger, label: "Pasayish tendensiyasi" },
+  };
+
+  const overallConf = trendConfig[overallTrend];
+
+  const firstIAEI = calculateIAEI(
+    selectedStudent.history[0].academic,
+    selectedStudent.history[0].participation,
+    selectedStudent.history[0].social,
+    selectedStudent.history[0].communication,
+    selectedStudent.history[0].independence
+  );
+  const lastIAEI = calculateIAEI(
+    selectedStudent.academic,
+    selectedStudent.participation,
+    selectedStudent.social,
+    selectedStudent.communication,
+    selectedStudent.independence
+  );
+  const improvementPct = (((lastIAEI.value - firstIAEI.value) / (firstIAEI.value || 0.01)) * 100).toFixed(1);
 
   const topPadding = Platform.OS === "web" ? insets.top + 67 : insets.top;
 
@@ -93,7 +117,7 @@ export default function AnalyticsScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Analytics Dashboard</Text>
+        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Tahlil Paneli</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -108,28 +132,66 @@ export default function AnalyticsScreen() {
           {selectedStudent.name}
         </Text>
         <Text style={[styles.studentSub, { color: colors.mutedForeground }]}>
-          {selectedStudent.history.length} months of data
+          {selectedStudent.history.length} oylik ma'lumot
         </Text>
       </View>
 
-      {charts.map((chart) => (
-        <View key={chart.title} style={styles.chartSection}>
-          <View style={styles.chartHeader}>
-            <Text style={[styles.chartTitle, { color: colors.foreground }]}>
-              {chart.title}
-            </Text>
-            <TrendBadge trend={chart.trend} />
-          </View>
+      <View style={styles.section}>
+        <View style={styles.sectionRow}>
+          <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
+            Barcha ko'rsatkichlar dinamikasi
+          </Text>
           <View
             style={[
-              styles.chartCard,
-              { backgroundColor: colors.card, borderRadius: colors.radius, borderColor: colors.border },
+              styles.trendBadge,
+              { backgroundColor: overallConf.color + "18", borderColor: overallConf.color + "40" },
             ]}
           >
-            <SimpleLineChart data={chart.data} color={chart.color} height={130} />
+            <Ionicons name={overallConf.icon} size={13} color={overallConf.color} />
+            <Text style={[styles.trendText, { color: overallConf.color }]}>{overallConf.label}</Text>
           </View>
         </View>
-      ))}
+
+        <View
+          style={[
+            styles.chartCard,
+            { backgroundColor: colors.card, borderRadius: colors.radius, borderColor: colors.border },
+          ]}
+        >
+          <MultiLineChart series={series} xLabels={xLabels} height={220} />
+        </View>
+      </View>
+
+      <View style={styles.statsRow}>
+        {series.map((s) => {
+          const first = s.data[0];
+          const last = s.data[s.data.length - 1];
+          const diff = ((last - first) * 100).toFixed(0);
+          const isUp = last >= first;
+          return (
+            <View
+              key={s.label}
+              style={[
+                styles.statCard,
+                { backgroundColor: colors.card, borderRadius: colors.radius, borderColor: colors.border, borderTopColor: s.color, borderTopWidth: 3 },
+              ]}
+            >
+              <View style={[styles.statDot, { backgroundColor: s.color + "20" }]}>
+                <View style={[styles.statDotInner, { backgroundColor: s.color }]} />
+              </View>
+              <Text style={[styles.statLabel, { color: colors.mutedForeground }]} numberOfLines={2}>
+                {s.label}
+              </Text>
+              <Text style={[styles.statValue, { color: colors.foreground }]}>
+                {Math.round(last * 100)}%
+              </Text>
+              <Text style={[styles.statDiff, { color: isUp ? colors.success : colors.danger }]}>
+                {isUp ? "+" : ""}{diff}%
+              </Text>
+            </View>
+          );
+        })}
+      </View>
 
       <View
         style={[
@@ -140,21 +202,25 @@ export default function AnalyticsScreen() {
         <View style={styles.predictionHeader}>
           <Ionicons name="telescope-outline" size={20} color={colors.primary} />
           <Text style={[styles.predictionTitle, { color: colors.primary }]}>
-            Predicted Trend
+            Prognoz va xulosa
           </Text>
         </View>
         <Text style={[styles.predictionText, { color: colors.foreground }]}>
-          Based on the last 3 months of data, {selectedStudent.name.split(" ")[0]}'s overall
-          development trajectory is{" "}
-          <Text style={{ fontFamily: "Inter_700Bold", color: academicTrend === "upward" ? colors.success : academicTrend === "downward" ? colors.danger : colors.warning }}>
-            {academicTrend}
-          </Text>
-          . Academic scores show the strongest growth at{" "}
-          {(
-            ((selectedStudent.academic - selectedStudent.history[0].academic) / selectedStudent.history[0].academic) *
-            100
-          ).toFixed(0)}
-          % improvement since October.
+          {selectedStudent.name.split(" ")[0]}ning so'nggi {selectedStudent.history.length} oylik rivojlanish
+          yo'nalishi{" "}
+          <Text
+            style={{
+              fontFamily: "Inter_700Bold",
+              color: overallTrend === "yuqoriga" ? colors.success : overallTrend === "pastga" ? colors.danger : colors.warning,
+            }}
+          >
+            {overallTrend}
+          </Text>{" "}
+          bo'lib, umumiy IFSI ko'rsatkichi{" "}
+          <Text style={{ fontFamily: "Inter_700Bold" }}>
+            {Number(improvementPct) >= 0 ? "+" : ""}{improvementPct}%
+          </Text>{" "}
+          o'zgardi. Akademik rivojlanish sohasi eng kuchli o'sishni ko'rsatmoqda.
         </Text>
       </View>
     </ScrollView>
@@ -183,14 +249,21 @@ const styles = StyleSheet.create({
   },
   studentName: { flex: 1, fontSize: 14, fontFamily: "Inter_600SemiBold" },
   studentSub: { fontSize: 12, fontFamily: "Inter_400Regular" },
-  chartSection: { marginBottom: 18 },
-  chartHeader: {
+  section: { marginBottom: 18 },
+  sectionRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 8,
+    marginBottom: 10,
+    flexWrap: "wrap",
+    gap: 6,
   },
-  chartTitle: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
+  sectionLabel: {
+    fontSize: 11,
+    fontFamily: "Inter_500Medium",
+    textTransform: "uppercase",
+    letterSpacing: 0.8,
+  },
   trendBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -202,7 +275,7 @@ const styles = StyleSheet.create({
   },
   trendText: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
   chartCard: {
-    padding: 14,
+    padding: 16,
     borderWidth: 1,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
@@ -211,6 +284,36 @@ const styles = StyleSheet.create({
     elevation: 2,
     overflow: "hidden",
   },
+  statsRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 18,
+  },
+  statCard: {
+    width: "30%",
+    flexGrow: 1,
+    padding: 10,
+    borderWidth: 1,
+    alignItems: "center",
+    gap: 4,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  statDot: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  statDotInner: { width: 10, height: 10, borderRadius: 5 },
+  statLabel: { fontSize: 10, fontFamily: "Inter_500Medium", textAlign: "center" },
+  statValue: { fontSize: 16, fontFamily: "Inter_700Bold" },
+  statDiff: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
   predictionCard: {
     padding: 16,
     borderWidth: 1,

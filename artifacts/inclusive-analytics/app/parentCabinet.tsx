@@ -18,32 +18,32 @@ import { MetricBar } from "@/components/MetricBar";
 const HOME_RECOMMENDATIONS = [
   {
     icon: "chatbubble-ellipses-outline" as const,
-    title: "Daily Communication Games",
-    description: "Play 10-minute word games or storytelling activities together each evening.",
+    title: "Kunlik muloqot o'yinlari",
+    description: "Har kech 10 daqiqa so'z o'yinlari yoki hikoya aytish faoliyatlarini bajarish.",
     color: "#9b5de5",
   },
   {
     icon: "book-outline" as const,
-    title: "Shared Reading Time",
-    description: "Read together for 20 minutes before bed. Take turns reading sentences aloud.",
+    title: "Birgalikda o'qish vaqti",
+    description: "Uxlashdan oldin 20 daqiqa birgalikda o'qish. Jumlalarni navbatma-navbat ovoz chiqarib o'qish.",
     color: "#1a6eb5",
   },
   {
     icon: "bicycle-outline" as const,
-    title: "Outdoor Social Activities",
-    description: "Arrange playdates or group activities 2-3 times per week to build social confidence.",
+    title: "Tashqi ijtimoiy faoliyatlar",
+    description: "Ijtimoiy ishonchni rivojlantirish uchun haftada 2-3 marta o'yin uchrashuvlari yoki guruh tadbirlarini tashkil eting.",
     color: "#f4a261",
   },
   {
     icon: "checkmark-circle-outline" as const,
-    title: "Independence Chores",
-    description: "Assign age-appropriate household tasks like setting the table or tidying their room.",
+    title: "Mustaqillik uchun uy vazifalari",
+    description: "Stol yig'ish yoki xonasini tartibga solish kabi yoshga mos uy ishlarini topshiring.",
     color: "#2dc653",
   },
   {
     icon: "star-outline" as const,
-    title: "Celebrate Achievements",
-    description: "Acknowledge every small win with specific praise to reinforce positive behaviors.",
+    title: "Yutuqlarni nishonlash",
+    description: "Ijobiy xatti-harakatlarni mustahkamlash uchun har bir kichik g'alabani aniq maqtov bilan tan oling.",
     color: "#00b4a2",
   },
 ];
@@ -57,7 +57,7 @@ export default function ParentCabinetScreen() {
   if (!selectedStudent) {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
-        <Text style={{ color: colors.mutedForeground }}>No student selected</Text>
+        <Text style={{ color: colors.mutedForeground }}>O'quvchi tanlanmagan</Text>
       </View>
     );
   }
@@ -86,11 +86,11 @@ export default function ParentCabinetScreen() {
     : null;
 
   const metrics = [
-    { label: "Academic Development", shortLabel: "A", value: selectedStudent.academic, color: "#1a6eb5" },
-    { label: "Participation", shortLabel: "P", value: selectedStudent.participation, color: "#00b4a2" },
-    { label: "Social Adaptation", shortLabel: "S", value: selectedStudent.social, color: "#f4a261" },
-    { label: "Communication", shortLabel: "C", value: selectedStudent.communication, color: "#9b5de5" },
-    { label: "Independence", shortLabel: "I", value: selectedStudent.independence, color: "#2dc653" },
+    { label: "Akademik rivojlanish", shortLabel: "A", value: selectedStudent.academic, color: "#1a6eb5" },
+    { label: "Ishtirok etish", shortLabel: "I", value: selectedStudent.participation, color: "#00b4a2" },
+    { label: "Ijtimoiy moslashuv", shortLabel: "IJ", value: selectedStudent.social, color: "#f4a261" },
+    { label: "Muloqot faolligi", shortLabel: "M", value: selectedStudent.communication, color: "#9b5de5" },
+    { label: "Mustaqillik", shortLabel: "MU", value: selectedStudent.independence, color: "#2dc653" },
   ];
 
   const topPadding = Platform.OS === "web" ? insets.top + 67 : insets.top;
@@ -109,7 +109,7 @@ export default function ParentCabinetScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Parent Cabinet</Text>
+        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Ota-ona Kabineti</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -119,9 +119,9 @@ export default function ParentCabinetScreen() {
           { backgroundColor: colors.accent, borderRadius: colors.radius },
         ]}
       >
-        <Text style={styles.greetingLine}>Your child</Text>
+        <Text style={styles.greetingLine}>Farzandingiz</Text>
         <Text style={styles.greetingName}>{selectedStudent.name}</Text>
-        <Text style={styles.greetingAge}>Age {selectedStudent.age} · {selectedStudent.grade}</Text>
+        <Text style={styles.greetingAge}>{selectedStudent.age} yosh · {selectedStudent.grade}</Text>
       </View>
 
       {improvement !== null && (
@@ -143,14 +143,14 @@ export default function ParentCabinetScreen() {
             color={Number(improvement) >= 0 ? colors.success : colors.danger}
           />
           <Text style={[styles.insightText, { color: colors.foreground }]}>
-            Your child's overall engagement{" "}
+            Farzandingizning umumiy faollik ko'rsatkichi o'tgan oyga nisbatan{" "}
             <Text style={{ fontFamily: "Inter_700Bold", color: Number(improvement) >= 0 ? colors.success : colors.danger }}>
-              {Number(improvement) >= 0 ? "improved" : "declined"} by {Math.abs(Number(improvement))}%
+              {Number(improvement) >= 0 ? "+" : ""}{improvement}%
             </Text>{" "}
-            compared to last month.{" "}
+            {Number(improvement) >= 0 ? "o'sdi" : "pasaydi"}.{" "}
             {selectedStudent.social < 0.5
-              ? "Social adaptation needs focused attention at home."
-              : "Keep up the great support!"}
+              ? "Ijtimoiy moslashuvga uyda alohida e'tibor bering."
+              : "Zo'r qo'llab-quvvatlashingizni davom ettiring!"}
           </Text>
         </View>
       )}
@@ -158,7 +158,7 @@ export default function ParentCabinetScreen() {
       <View style={styles.section}>
         <View style={styles.sectionRow}>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-            IAEI Score
+            IFSI ko'rsatkichi
           </Text>
           <View style={[styles.levelPill, { backgroundColor: iaei.color + "20" }]}>
             <Text style={[styles.levelText, { color: iaei.color }]}>{iaei.level}</Text>
@@ -181,7 +181,7 @@ export default function ParentCabinetScreen() {
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Development Snapshot
+          Rivojlanish qisqacha ko'rinishi
         </Text>
         <View
           style={[
@@ -197,7 +197,7 @@ export default function ParentCabinetScreen() {
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Home Recommendations
+          Uy tavsiyalari
         </Text>
         {HOME_RECOMMENDATIONS.map((rec, i) => (
           <View
@@ -247,11 +247,7 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 4,
   },
-  greetingLine: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    color: "rgba(255,255,255,0.85)",
-  },
+  greetingLine: { fontSize: 13, fontFamily: "Inter_400Regular", color: "rgba(255,255,255,0.85)" },
   greetingName: { fontSize: 26, fontFamily: "Inter_700Bold", color: "#fff", marginTop: 2 },
   greetingAge: { fontSize: 13, fontFamily: "Inter_400Regular", color: "rgba(255,255,255,0.8)" },
   insightBanner: {
@@ -281,10 +277,7 @@ const styles = StyleSheet.create({
   },
   scoreNumber: { fontSize: 40, fontFamily: "Inter_700Bold" },
   scoreDesc: { fontSize: 13, fontFamily: "Inter_400Regular", textAlign: "center", lineHeight: 18 },
-  metricsCard: {
-    padding: 16,
-    borderWidth: 1,
-  },
+  metricsCard: { padding: 16, borderWidth: 1 },
   recRow: {
     flexDirection: "row",
     alignItems: "flex-start",

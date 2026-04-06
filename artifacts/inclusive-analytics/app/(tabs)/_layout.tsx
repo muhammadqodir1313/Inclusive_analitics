@@ -14,11 +14,7 @@ function NativeTabLayout() {
     <NativeTabs>
       <NativeTabs.Trigger name="index">
         <Icon sf={{ default: "house", selected: "house.fill" }} />
-        <Label>Dashboard</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="students">
-        <Icon sf={{ default: "person.2", selected: "person.2.fill" }} />
-        <Label>Students</Label>
+        <Label>Bosh sahifa</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
@@ -69,7 +65,7 @@ function ClassicTabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "Dashboard",
+          title: "Bosh sahifa",
           headerRight: () => (
             <TouchableOpacity
               onPress={() => router.push("/parentCabinet")}

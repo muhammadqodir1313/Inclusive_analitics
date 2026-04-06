@@ -31,20 +31,20 @@ function generateRecommendations(
 
   if (A < 0.4) {
     recs.push({
-      title: "Intensive Academic Support",
-      description: "Schedule daily one-on-one tutoring sessions. Use multi-sensory learning materials and break complex tasks into smaller achievable steps. Track progress weekly.",
+      title: "Jadal akademik qo'llab-quvvatlash",
+      description: "Har kuni individual repetitorlik seanslarini rejalashtiring. Ko'p sezgiyli o'quv materiallaridan foydalaning va murakkab vazifalarni kichik qismlarga bo'ling. Haftalik taraqqiyotni kuzating.",
       target: "A",
-      targetLabel: "Academic",
+      targetLabel: "Akademik",
       icon: "book-outline",
       color: "#1a6eb5",
       priority: "high",
     });
   } else if (A < 0.7) {
     recs.push({
-      title: "Academic Enrichment Activities",
-      description: "Introduce project-based learning to boost engagement. Provide differentiated assignments tailored to the student's current level. Set incremental goals.",
+      title: "Akademik boyitish faoliyatlari",
+      description: "Ishtirokni oshirish uchun loyiha asosidagi o'rganishni joriy qiling. O'quvchining joriy darajasiga moslashtirilgan topshiriqlar bering. Bosqichma-bosqich maqsadlar belgilang.",
       target: "A",
-      targetLabel: "Academic",
+      targetLabel: "Akademik",
       icon: "school-outline",
       color: "#1a6eb5",
       priority: "medium",
@@ -53,20 +53,20 @@ function generateRecommendations(
 
   if (P < 0.4) {
     recs.push({
-      title: "Group Work Participation",
-      description: "Assign small group activities where the student has a clear, manageable role. Use cooperative learning structures to reduce anxiety and build confidence in participation.",
+      title: "Guruh ishlarida qatnashish",
+      description: "O'quvchiga aniq va boshqariladigan rol berilgan kichik guruh faoliyatlarini tashkil eting. Tashvishni kamaytirish va ishtirokdagi ishonchni shakllantirish uchun hamkorlik tuzilmalaridan foydalaning.",
       target: "P",
-      targetLabel: "Participation",
+      targetLabel: "Ishtirok",
       icon: "people-outline",
       color: "#00b4a2",
       priority: "high",
     });
   } else if (P < 0.7) {
     recs.push({
-      title: "Expand Classroom Participation",
-      description: "Encourage voluntary responses using think-pair-share techniques. Create a safe space for risk-taking by celebrating effort over accuracy.",
+      title: "Sinf ishtirokini kengaytirish",
+      description: "'O'yla-juftlash-ulash' texnikasi orqali ixtiyoriy javoblarni rag'batlantiring. Aniqlik emas, sa'y-harakat uchun maqtash orqali xavfsiz muhit yarating.",
       target: "P",
-      targetLabel: "Participation",
+      targetLabel: "Ishtirok",
       icon: "hand-left-outline",
       color: "#00b4a2",
       priority: "medium",
@@ -75,20 +75,20 @@ function generateRecommendations(
 
   if (S < 0.4) {
     recs.push({
-      title: "Social Interaction Exercises",
-      description: "Implement structured peer play sessions daily. Use social stories and role-play scenarios to practice appropriate social responses and conflict resolution.",
+      title: "Ijtimoiy o'zaro ta'sir mashqlari",
+      description: "Har kuni tuzilgan tengdosh o'yin seanslarini amalga oshiring. Mos ijtimoiy munosabatlar va ziddiyatlarni hal qilishni mashq qilish uchun ijtimoiy hikoyalar va rol o'yinlaridan foydalaning.",
       target: "S",
-      targetLabel: "Social",
+      targetLabel: "Ijtimoiy",
       icon: "heart-outline",
       color: "#f4a261",
       priority: "high",
     });
   } else if (S < 0.7) {
     recs.push({
-      title: "Peer Buddy Program",
-      description: "Pair with a socially skilled peer for collaborative projects. Facilitate positive interactions through shared interest groups or extracurricular activities.",
+      title: "Tengdoshlar hamkorlik dasturi",
+      description: "Hamkorlik loyihalari uchun ijtimoiy jihatdan malakali tengdosh bilan jufting. Qo'shimcha mashg'ulotlar yoki qiziqishlar guruhlari orqali ijobiy munosabatlarni osonlashtiring.",
       target: "S",
-      targetLabel: "Social",
+      targetLabel: "Ijtimoiy",
       icon: "person-add-outline",
       color: "#f4a261",
       priority: "medium",
@@ -97,20 +97,20 @@ function generateRecommendations(
 
   if (C < 0.4) {
     recs.push({
-      title: "Communication Training",
-      description: "Introduce alternative and augmentative communication (AAC) tools. Daily 15-minute structured verbal practice sessions with visual supports and conversation starters.",
+      title: "Muloqot treningi",
+      description: "Muqobil va qo'shimcha muloqot vositalarini tanishtiring. Vizual qo'llab-quvvatlash va suhbat boshlashlar bilan kunlik 15 daqiqalik tuzilgan og'zaki amaliyot seanslarini o'tkazing.",
       target: "C",
-      targetLabel: "Communication",
+      targetLabel: "Muloqot",
       icon: "chatbubbles-outline",
       color: "#9b5de5",
       priority: "high",
     });
   } else if (C < 0.7) {
     recs.push({
-      title: "Expressive Language Building",
-      description: "Practice descriptive storytelling and presentation skills. Use vocabulary journals to track and reinforce new vocabulary. Engage in daily oral language exercises.",
+      title: "Ifodali til rivojlantirish",
+      description: "Tavsiflovchi hikoya aytish va taqdimot ko'nikmalarini mashq qiling. Yangi so'z boyligini kuzatish va mustahkamlash uchun lug'at daftarlaridan foydalaning. Kunlik og'zaki til mashqlarida qatnashing.",
       target: "C",
-      targetLabel: "Communication",
+      targetLabel: "Muloqot",
       icon: "mic-outline",
       color: "#9b5de5",
       priority: "medium",
@@ -119,20 +119,20 @@ function generateRecommendations(
 
   if (I < 0.4) {
     recs.push({
-      title: "Self-Management Skills",
-      description: "Introduce visual schedules and choice boards to develop decision-making. Use task checklists to promote independence. Gradually reduce prompts over time.",
+      title: "O'z-o'zini boshqarish ko'nikmalari",
+      description: "Qaror qabul qilishni rivojlantirish uchun vizual jadvallar va tanlov taxtalarini tanishtiring. Mustaqillikni rag'batlantirish uchun vazifa ro'yxatlaridan foydalaning. Vaqt o'tishi bilan ko'rsatmalarni asta-sekin kamaytiring.",
       target: "I",
-      targetLabel: "Independence",
+      targetLabel: "Mustaqillik",
       icon: "shield-checkmark-outline",
       color: "#2dc653",
       priority: "high",
     });
   } else if (I < 0.7) {
     recs.push({
-      title: "Build Independent Work Habits",
-      description: "Assign progressively complex independent tasks. Teach self-monitoring strategies using reflection journals. Reward successful self-directed task completion.",
+      title: "Mustaqil ish odatlarini shakllantirish",
+      description: "Bosqichma-bosqich murakkablashib boruvchi mustaqil vazifalar bering. Aks ettirish daftarlari yordamida o'z-o'zini kuzatish strategiyalarini o'rgating. Muvaffaqiyatli mustaqil vazifa bajarishni taqdirlang.",
       target: "I",
-      targetLabel: "Independence",
+      targetLabel: "Mustaqillik",
       icon: "fitness-outline",
       color: "#2dc653",
       priority: "medium",
@@ -141,10 +141,10 @@ function generateRecommendations(
 
   if (recs.length === 0) {
     recs.push({
-      title: "Maintain High Performance",
-      description: "Continue with current educational strategies. Consider enrichment programs and leadership opportunities to further challenge this high-performing student.",
-      target: "IAEI",
-      targetLabel: "Overall",
+      title: "Yuqori natijani saqlab qolish",
+      description: "Joriy ta'lim strategiyalarini davom ettiring. Ushbu yuqori natijalarga erishgan o'quvchini yanada qiyinlashtirish uchun boyitish dasturlari va etakchilik imkoniyatlarini ko'rib chiqing.",
+      target: "IFSI",
+      targetLabel: "Umumiy",
       icon: "star-outline",
       color: colors.accent,
       priority: "low",
@@ -163,7 +163,7 @@ export default function RecommendationsScreen() {
   if (!selectedStudent) {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
-        <Text style={{ color: colors.mutedForeground }}>No student selected</Text>
+        <Text style={{ color: colors.mutedForeground }}>O'quvchi tanlanmagan</Text>
       </View>
     );
   }
@@ -197,7 +197,7 @@ export default function RecommendationsScreen() {
           <Ionicons name="chevron-back" size={22} color={colors.primary} />
         </TouchableOpacity>
         <Text style={[styles.pageTitle, { color: colors.foreground }]}>
-          Pedagogical Advice
+          Pedagogik Tavsiyalar
         </Text>
         <View style={{ width: 36 }} />
       </View>
@@ -210,15 +210,15 @@ export default function RecommendationsScreen() {
       >
         <Ionicons name="bulb" size={18} color={colors.accent} />
         <Text style={[styles.bannerText, { color: colors.foreground }]}>
-          {recs.length} recommendation{recs.length !== 1 ? "s" : ""} for{" "}
-          <Text style={{ fontFamily: "Inter_700Bold" }}>{selectedStudent.name.split(" ")[0]}</Text>
+          <Text style={{ fontFamily: "Inter_700Bold" }}>{selectedStudent.name.split(" ")[0]}</Text>{" "}
+          uchun {recs.length} ta tavsiya
         </Text>
       </View>
 
       {highPriority.length > 0 && (
         <View style={styles.section}>
           <Text style={[styles.sectionLabel, { color: colors.danger }]}>
-            Priority Actions
+            Ustuvor choralar
           </Text>
           {highPriority.map((rec, i) => (
             <RecCard key={i} rec={rec} colors={colors} />
@@ -229,7 +229,7 @@ export default function RecommendationsScreen() {
       {medLow.length > 0 && (
         <View style={styles.section}>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-            Additional Recommendations
+            Qo'shimcha tavsiyalar
           </Text>
           {medLow.map((rec, i) => (
             <RecCard key={i} rec={rec} colors={colors} />

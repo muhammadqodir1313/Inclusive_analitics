@@ -13,7 +13,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useColors } from "@/hooks/useColors";
 import { useApp } from "@/context/AppContext";
 import { calculateIAEI } from "@/utils/iaeiCalculator";
-import { SimpleLineChart } from "@/components/SimpleLineChart";
+import { MultiLineChart } from "@/components/MultiLineChart";
 
 export default function StudentProfileScreen() {
   const colors = useColors();
@@ -25,7 +25,7 @@ export default function StudentProfileScreen() {
   if (!selectedStudent) {
     return (
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
-        <Text style={{ color: colors.mutedForeground }}>No student selected</Text>
+        <Text style={{ color: colors.mutedForeground }}>O'quvchi tanlanmagan</Text>
       </View>
     );
   }
@@ -38,35 +38,42 @@ export default function StudentProfileScreen() {
     selectedStudent.independence
   );
 
-  const chartData = selectedStudent.history.map((h) => ({
-    label: new Date(h.date).toLocaleString("default", { month: "short" }),
-    value: h.academic,
-  }));
+  const xLabels = selectedStudent.history.map((h) =>
+    new Date(h.date).toLocaleString("default", { month: "short" })
+  );
+
+  const series = [
+    { label: "Akademik", color: "#1a6eb5", data: selectedStudent.history.map((h) => h.academic) },
+    { label: "Ishtirok", color: "#00b4a2", data: selectedStudent.history.map((h) => h.participation) },
+    { label: "Ijtimoiy", color: "#f4a261", data: selectedStudent.history.map((h) => h.social) },
+    { label: "Muloqot", color: "#9b5de5", data: selectedStudent.history.map((h) => h.communication) },
+    { label: "Mustaqillik", color: "#2dc653", data: selectedStudent.history.map((h) => h.independence) },
+  ];
 
   const iepSections = [
     {
       key: "academic",
       icon: "book-outline" as const,
-      title: "Academic Goals",
+      title: "Akademik maqsadlar",
       color: "#1a6eb5",
       content:
-        "Focus on reading comprehension and mathematics problem-solving. Weekly progress assessments with individualized worksheets. Target: reach grade-level proficiency by end of semester.",
+        "O'qish tushunish va matematika masalalarini yechishga e'tibor qaratish. Har hafta individual ish varaqlari bilan baholash. Maqsad: semestr oxirigacha sinf darajasiga yetish.",
     },
     {
       key: "communication",
       icon: "chatbubble-outline" as const,
-      title: "Communication Skills",
+      title: "Muloqot ko'nikmalari",
       color: "#9b5de5",
       content:
-        "Develop verbal expression through structured storytelling exercises. Practice asking for help using complete sentences. Participate in daily 10-minute conversation circles.",
+        "Tuzilgan hikoya aytish mashqlari orqali og'zaki ifodani rivojlantirish. To'liq jumlalar bilan yordam so'rashni mashq qilish. Kunlik 10 daqiqalik muloqot doiralarida qatnashish.",
     },
     {
       key: "social",
       icon: "people-outline" as const,
-      title: "Social Adaptation",
+      title: "Ijtimoiy moslashuv",
       color: "#f4a261",
       content:
-        "Encourage cooperative play and team activities. Teach conflict resolution strategies using role-play scenarios. Join a peer buddy program with a supportive classmate.",
+        "Hamkorlik o'yinlari va guruh faoliyatlarini rag'batlantirish. Rol o'yini stsenariylari orqali nizolarni hal qilish strategiyalarini o'rgatish. Hamkori o'quvchi bilan tengdoshlar dasturiga qo'shilish.",
     },
   ];
 
@@ -86,7 +93,7 @@ export default function StudentProfileScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
           <Ionicons name="chevron-back" size={22} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.pageTitle, { color: colors.foreground }]}>Student Profile</Text>
+        <Text style={[styles.pageTitle, { color: colors.foreground }]}>O'quvchi Profili</Text>
         <View style={{ width: 36 }} />
       </View>
 
@@ -103,17 +110,17 @@ export default function StudentProfileScreen() {
         </View>
         <Text style={styles.heroName}>{selectedStudent.name}</Text>
         <Text style={styles.heroSub}>
-          Age {selectedStudent.age} · {selectedStudent.grade}
+          {selectedStudent.age} yosh · {selectedStudent.grade}
         </Text>
         <View style={styles.heroBadge}>
           <View style={[styles.dot, { backgroundColor: iaei.color }]} />
-          <Text style={styles.heroLevel}>{iaei.level} Engagement</Text>
+          <Text style={styles.heroLevel}>{iaei.level} Daraja</Text>
         </View>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Academic Progress Over Time
+          Ko'rsatkichlar dinamikasi
         </Text>
         <View
           style={[
@@ -121,16 +128,13 @@ export default function StudentProfileScreen() {
             { backgroundColor: colors.card, borderRadius: colors.radius, borderColor: colors.border },
           ]}
         >
-          <Text style={[styles.chartTitle, { color: colors.foreground }]}>
-            Academic Development
-          </Text>
-          <SimpleLineChart data={chartData} color="#1a6eb5" height={140} />
+          <MultiLineChart series={series} xLabels={xLabels} height={200} />
         </View>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Individual Education Plan (IEP)
+          Individual Ta'lim Rejasi (ITR)
         </Text>
         {iepSections.map((sec) => (
           <TouchableOpacity
@@ -238,7 +242,6 @@ const styles = StyleSheet.create({
     elevation: 2,
     overflow: "hidden",
   },
-  chartTitle: { fontSize: 14, fontFamily: "Inter_600SemiBold", marginBottom: 12 },
   iepCard: {
     borderWidth: 1,
     padding: 14,

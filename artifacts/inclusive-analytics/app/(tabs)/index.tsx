@@ -28,7 +28,7 @@ export default function DashboardScreen() {
       <View style={[styles.empty, { backgroundColor: colors.background }]}>
         <Ionicons name="person-outline" size={40} color={colors.mutedForeground} />
         <Text style={[styles.emptyText, { color: colors.mutedForeground }]}>
-          No student selected
+          O'quvchi tanlanmagan
         </Text>
       </View>
     );
@@ -43,11 +43,11 @@ export default function DashboardScreen() {
   );
 
   const metrics = [
-    { label: "Academic Development", shortLabel: "A", value: selectedStudent.academic, color: "#1a6eb5" },
-    { label: "Participation", shortLabel: "P", value: selectedStudent.participation, color: "#00b4a2" },
-    { label: "Social Adaptation", shortLabel: "S", value: selectedStudent.social, color: "#f4a261" },
-    { label: "Communication", shortLabel: "C", value: selectedStudent.communication, color: "#9b5de5" },
-    { label: "Independence", shortLabel: "I", value: selectedStudent.independence, color: "#2dc653" },
+    { label: "Akademik rivojlanish", shortLabel: "A", value: selectedStudent.academic, color: "#1a6eb5" },
+    { label: "Ishtirok etish", shortLabel: "I", value: selectedStudent.participation, color: "#00b4a2" },
+    { label: "Ijtimoiy moslashuv", shortLabel: "IJ", value: selectedStudent.social, color: "#f4a261" },
+    { label: "Muloqot faolligi", shortLabel: "M", value: selectedStudent.communication, color: "#9b5de5" },
+    { label: "Mustaqillik", shortLabel: "MU", value: selectedStudent.independence, color: "#2dc653" },
   ];
 
   const topPadding = Platform.OS === "web" ? insets.top + 67 : insets.top;
@@ -64,10 +64,10 @@ export default function DashboardScreen() {
       <View style={styles.topBar}>
         <View>
           <Text style={[styles.greeting, { color: colors.mutedForeground }]}>
-            Hello, {user?.name?.split(" ")[0] ?? "Teacher"}
+            Xush kelibsiz, {user?.name?.split(" ")[0] ?? "O'qituvchi"}
           </Text>
           <Text style={[styles.pageTitle, { color: colors.foreground }]}>
-            Student Analytics
+            O'quvchi Analitikasi
           </Text>
         </View>
         <TouchableOpacity
@@ -80,7 +80,7 @@ export default function DashboardScreen() {
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Active Student
+          Faol o'quvchi
         </Text>
         <View
           style={[
@@ -98,28 +98,28 @@ export default function DashboardScreen() {
               {selectedStudent.name}
             </Text>
             <Text style={[styles.studentSub, { color: colors.mutedForeground }]}>
-              Age {selectedStudent.age} · {selectedStudent.grade}
+              {selectedStudent.age} yosh · {selectedStudent.grade}
             </Text>
           </View>
           <TouchableOpacity
             onPress={() => router.push("/studentProfile")}
             style={[styles.profileLink, { backgroundColor: colors.primary + "15", borderRadius: 10 }]}
           >
-            <Text style={[styles.profileLinkText, { color: colors.primary }]}>Profile</Text>
+            <Text style={[styles.profileLinkText, { color: colors.primary }]}>Profil</Text>
           </TouchableOpacity>
         </View>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Inclusive Activity Efficiency Index
+          Inklyuziv Faollik Samaradorlik Indeksi
         </Text>
         <IAEICard result={iaei} />
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-          Development Indicators
+          Rivojlanish ko'rsatkichlari
         </Text>
         <View
           style={[
@@ -147,7 +147,7 @@ export default function DashboardScreen() {
           activeOpacity={0.85}
         >
           <Ionicons name="bar-chart-outline" size={18} color="#fff" />
-          <Text style={styles.actionBtnText}>Detailed Analytics</Text>
+          <Text style={styles.actionBtnText}>Batafsil tahlil</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.actionBtnSecondary, { backgroundColor: colors.accent + "15", borderRadius: colors.radius, borderColor: colors.accent + "40" }]}
@@ -155,14 +155,14 @@ export default function DashboardScreen() {
           activeOpacity={0.85}
         >
           <Ionicons name="bulb-outline" size={18} color={colors.accent} />
-          <Text style={[styles.actionBtnTextSec, { color: colors.accent }]}>Recommendations</Text>
+          <Text style={[styles.actionBtnTextSec, { color: colors.accent }]}>Tavsiyalar</Text>
         </TouchableOpacity>
       </View>
 
       {students.length > 1 && (
         <View style={styles.section}>
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>
-            All Students
+            Barcha o'quvchilar
           </Text>
           {students.map((s) => (
             <StudentCard
