@@ -1,8 +1,0 @@
-uploads = []
-outputs = []
-
-[[generated]]
-id = "P5V3ZvV20Vr9uhZKnWcqW"
-uri = "file://artifacts/inclusive-analytics/assets/images/icon.png"
-type = "image"
-title = "inclusive analytics app icon"
